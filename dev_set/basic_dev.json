@@ -1,0 +1,142 @@
+[
+  {
+    "task_id": "basic-dev-01",
+    "question": "List the names of all students.",
+    "db_schema": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, name TEXT, age INTEGER, major TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT name FROM students"
+  },
+  {
+    "task_id": "basic-dev-02",
+    "question": "How many students are there in total?",
+    "db_schema": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, name TEXT, age INTEGER, major TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT COUNT(*) FROM students"
+  },
+  {
+    "task_id": "basic-dev-03",
+    "question": "Find all courses offered by the Computer Science department.",
+    "db_schema": "CREATE TABLE courses (course_id INTEGER PRIMARY KEY, title TEXT, credits INTEGER, department TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT title FROM courses WHERE department = 'Computer Science'"
+  },
+  {
+    "task_id": "basic-dev-04",
+    "question": "What is the average grade across all enrollments?",
+    "db_schema": "CREATE TABLE enrollments (enrollment_id INTEGER PRIMARY KEY, student_id INTEGER, course_id INTEGER, grade REAL, semester TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT AVG(grade) FROM enrollments"
+  },
+  {
+    "task_id": "basic-dev-05",
+    "question": "List the 5 oldest students (name and age), oldest first.",
+    "db_schema": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, name TEXT, age INTEGER, major TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT name, age FROM students ORDER BY age DESC LIMIT 5"
+  },
+  {
+    "task_id": "basic-dev-06",
+    "question": "How many courses does each department offer? Show department name and count.",
+    "db_schema": "CREATE TABLE courses (course_id INTEGER PRIMARY KEY, title TEXT, credits INTEGER, department TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT department, COUNT(*) AS course_count FROM courses GROUP BY department"
+  },
+  {
+    "task_id": "basic-dev-07",
+    "question": "Which students are enrolled in course number 101? Return their names.",
+    "db_schema": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, name TEXT, age INTEGER, major TEXT); CREATE TABLE enrollments (enrollment_id INTEGER PRIMARY KEY, student_id INTEGER, course_id INTEGER, grade REAL, semester TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT s.name FROM students s JOIN enrollments e ON s.student_id = e.student_id WHERE e.course_id = 101"
+  },
+  {
+    "task_id": "basic-dev-08",
+    "question": "What is the average grade for each student? Return student name and their average grade.",
+    "db_schema": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, name TEXT, age INTEGER, major TEXT); CREATE TABLE enrollments (enrollment_id INTEGER PRIMARY KEY, student_id INTEGER, course_id INTEGER, grade REAL, semester TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT s.name, AVG(e.grade) AS avg_grade FROM students s JOIN enrollments e ON s.student_id = e.student_id GROUP BY s.student_id, s.name"
+  },
+  {
+    "task_id": "basic-dev-09",
+    "question": "List unique majors offered by students.",
+    "db_schema": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, name TEXT, age INTEGER, major TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT DISTINCT major FROM students"
+  },
+  {
+    "task_id": "basic-dev-10",
+    "question": "Find the course with the highest number of enrollments. Return its title and enrollment count.",
+    "db_schema": "CREATE TABLE courses (course_id INTEGER PRIMARY KEY, title TEXT, credits INTEGER, department TEXT); CREATE TABLE enrollments (enrollment_id INTEGER PRIMARY KEY, student_id INTEGER, course_id INTEGER, grade REAL, semester TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT c.title, COUNT(*) AS enrollment_count FROM courses c JOIN enrollments e ON c.course_id = e.course_id GROUP BY c.course_id, c.title ORDER BY enrollment_count DESC LIMIT 1"
+  },
+  {
+    "task_id": "basic-dev-11",
+    "question": "List all students who scored above 90 in any course. Return distinct student names.",
+    "db_schema": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, name TEXT, age INTEGER, major TEXT); CREATE TABLE enrollments (enrollment_id INTEGER PRIMARY KEY, student_id INTEGER, course_id INTEGER, grade REAL, semester TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT DISTINCT s.name FROM students s JOIN enrollments e ON s.student_id = e.student_id WHERE e.grade > 90"
+  },
+  {
+    "task_id": "basic-dev-12",
+    "question": "Show the total credits available per department.",
+    "db_schema": "CREATE TABLE courses (course_id INTEGER PRIMARY KEY, title TEXT, credits INTEGER, department TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT department, SUM(credits) AS total_credits FROM courses GROUP BY department"
+  },
+  {
+    "task_id": "basic-dev-13",
+    "question": "Find all students who have not enrolled in any course.",
+    "db_schema": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, name TEXT, age INTEGER, major TEXT); CREATE TABLE enrollments (enrollment_id INTEGER PRIMARY KEY, student_id INTEGER, course_id INTEGER, grade REAL, semester TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT s.name FROM students s WHERE s.student_id NOT IN (SELECT student_id FROM enrollments)"
+  },
+  {
+    "task_id": "basic-dev-14",
+    "question": "List courses that have more than 3 credits, ordered by credits descending.",
+    "db_schema": "CREATE TABLE courses (course_id INTEGER PRIMARY KEY, title TEXT, credits INTEGER, department TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT title, credits FROM courses WHERE credits > 3 ORDER BY credits DESC"
+  },
+  {
+    "task_id": "basic-dev-15",
+    "question": "How many students are majoring in each field? Show major and count, ordered by count descending.",
+    "db_schema": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, name TEXT, age INTEGER, major TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT major, COUNT(*) AS student_count FROM students GROUP BY major ORDER BY student_count DESC"
+  },
+  {
+    "task_id": "basic-dev-16",
+    "question": "Find the minimum and maximum grade for each course.",
+    "db_schema": "CREATE TABLE courses (course_id INTEGER PRIMARY KEY, title TEXT, credits INTEGER, department TEXT); CREATE TABLE enrollments (enrollment_id INTEGER PRIMARY KEY, student_id INTEGER, course_id INTEGER, grade REAL, semester TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT c.title, MIN(e.grade) AS min_grade, MAX(e.grade) AS max_grade FROM courses c JOIN enrollments e ON c.course_id = e.course_id GROUP BY c.course_id, c.title"
+  },
+  {
+    "task_id": "basic-dev-17",
+    "question": "List students who are enrolled in more than 2 courses.",
+    "db_schema": "CREATE TABLE students (student_id INTEGER PRIMARY KEY, name TEXT, age INTEGER, major TEXT); CREATE TABLE enrollments (enrollment_id INTEGER PRIMARY KEY, student_id INTEGER, course_id INTEGER, grade REAL, semester TEXT);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT s.name FROM students s JOIN enrollments e ON s.student_id = e.student_id GROUP BY s.student_id, s.name HAVING COUNT(*) > 2"
+  },
+  {
+    "task_id": "basic-dev-18",
+    "question": "Return all products with a price between 10 and 50, sorted by price ascending.",
+    "db_schema": "CREATE TABLE products (product_id INTEGER PRIMARY KEY, name TEXT, price REAL, category TEXT, stock INTEGER);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT name, price FROM products WHERE price BETWEEN 10 AND 50 ORDER BY price ASC"
+  },
+  {
+    "task_id": "basic-dev-19",
+    "question": "Find the category with the highest average product price.",
+    "db_schema": "CREATE TABLE products (product_id INTEGER PRIMARY KEY, name TEXT, price REAL, category TEXT, stock INTEGER);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT category, AVG(price) AS avg_price FROM products GROUP BY category ORDER BY avg_price DESC LIMIT 1"
+  },
+  {
+    "task_id": "basic-dev-20",
+    "question": "List all orders placed by customer with id 42, showing order date and total amount.",
+    "db_schema": "CREATE TABLE customers (customer_id INTEGER PRIMARY KEY, name TEXT, email TEXT); CREATE TABLE orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER, order_date TEXT, total REAL);",
+    "dialect": "sqlite",
+    "expected_sql": "SELECT order_date, total FROM orders WHERE customer_id = 42"
+  }
+]

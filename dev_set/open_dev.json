@@ -1,0 +1,41 @@
+[
+  {
+    "task_id": "open-dev-1",
+    "description": "Match simple email addresses with format user@domain.tld where tld is 2 to 4 lowercase letters",
+    "test_cases": [
+      {"text": "alice@example.com", "should_match": true},
+      {"text": "bob.jones@university.edu", "should_match": true},
+      {"text": "x@y.io", "should_match": true},
+      {"text": "invalid-email", "should_match": false},
+      {"text": "@nodomain.com", "should_match": false},
+      {"text": "user@domain.toolongtld", "should_match": false}
+    ],
+    "expected_pattern_hint": "[a-zA-Z0-9._%+\\-]+@[a-zA-Z0-9.\\-]+\\.[a-z]{2,4}\\b"
+  },
+  {
+    "task_id": "open-dev-2",
+    "description": "Match dates in ISO 8601 format YYYY-MM-DD where year is exactly 4 digits, month is 01 through 12, and day is 01 through 31",
+    "test_cases": [
+      {"text": "2026-05-31", "should_match": true},
+      {"text": "2000-01-01", "should_match": true},
+      {"text": "1999-12-31", "should_match": true},
+      {"text": "26-5-31", "should_match": false},
+      {"text": "2026-13-01", "should_match": false},
+      {"text": "not-a-date", "should_match": false}
+    ],
+    "expected_pattern_hint": "\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])"
+  },
+  {
+    "task_id": "open-dev-3",
+    "description": "Match CSS hexadecimal colour codes: a hash sign followed by exactly 3 or 6 hexadecimal digits (0-9 and A-F, case-insensitive)",
+    "test_cases": [
+      {"text": "#FF5733", "should_match": true},
+      {"text": "#abc", "should_match": true},
+      {"text": "#1A2B3C", "should_match": true},
+      {"text": "#GGGGGG", "should_match": false},
+      {"text": "FF5733", "should_match": false},
+      {"text": "#12345", "should_match": false}
+    ],
+    "expected_pattern_hint": "#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})\\b"
+  }
+]
